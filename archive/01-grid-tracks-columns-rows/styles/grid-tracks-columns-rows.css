@@ -1,0 +1,222 @@
+/* ==========================================================
+   02 · Grid Tracks · Template Columns & Rows
+   Chapter-only CSS (shared look remains in /styles)
+   ========================================================== */
+
+.scene {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.scene-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.scene-toolbar--stack {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.pill-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.control-row {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.control-label {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  opacity: 0.9;
+}
+
+/* Pills (chapter-local; do not modify shared CSS) */
+.pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.pill.active {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 0 3px rgba(255, 0, 170, 0.12);
+}
+
+.pill--ghost {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.pill__label { opacity: 0.75; margin-right: 0.25rem; }
+.pill__value { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+.hint {
+  opacity: 0.9;
+  font-weight: 700;
+}
+
+/* Legend */
+.scene-legend {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.92;
+}
+
+.legend-divider { opacity: 0.5; margin: 0 0.35rem; }
+
+/* ==========================================================
+   Grid scene + items
+   ========================================================== */
+
+.grid-scene {
+  border-radius: 18px;
+  padding: 1rem;
+  background:
+    radial-gradient(700px 340px at 20% 15%, rgba(255, 0, 170, 0.10), transparent 60%),
+    radial-gradient(700px 340px at 80% 85%, rgba(0, 220, 255, 0.10), transparent 60%),
+    rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* Subtle reinforcement lines (avoid overpowering global page grid) */
+.grid-lines--subtle {
+  position: relative;
+}
+
+.grid-lines--subtle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: calc(100% / 3) calc(100% / 3);
+  opacity: 0.45;
+}
+
+/* Grid ON (tabs 2+) */
+.grid-scene.is-grid {
+  display: grid;
+  gap: 0.85rem; /* breathing room; not the dedicated "gaps" chapter */
+}
+
+/* Tab 1: block vs grid toggle (no templates; no visible change) */
+.grid-scene.noop[data-mode="block"] {
+  display: block;
+}
+
+.grid-scene.noop[data-mode="grid"] {
+  display: grid;
+  grid-auto-flow: row;
+  grid-auto-rows: auto;
+  grid-template-columns: 1fr; /* still a vertical list */
+  gap: 0; /* ensure no spacing change */
+}
+
+.grid-card {
+  border-radius: 16px;
+  min-height: 3.25rem;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  background:
+    radial-gradient(140px 120px at 25% 25%, rgba(255,255,255,0.28), transparent 55%),
+    rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+}
+
+/* Spacing that works in BOTH block and grid (so Tab 1 is truly no-op) */
+.grid-scene.noop .grid-card + .grid-card {
+  margin-top: 0.75rem;
+}
+
+.grid-scene.is-grid .grid-card + .grid-card {
+  margin-top: 0; /* grid uses gap instead */
+}
+
+.grid-card--captain {
+  background:
+    radial-gradient(160px 120px at 25% 25%, rgba(255,255,255,0.34), transparent 55%),
+    rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.30);
+}
+
+/* ==========================================================
+   Your turn form
+   ========================================================== */
+
+.grid-form {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field__label {
+  font-weight: 900;
+  opacity: 0.9;
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.field__range {
+  width: 100%;
+}
+
+.field__value {
+  opacity: 0.85;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.field--actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.field__warn {
+  margin-left: 0.25rem;
+  font-weight: 900;
+  opacity: 0.95;
+}

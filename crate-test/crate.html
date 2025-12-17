@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grid Crate</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #6b5ca5, #1c7c8c);
+    }
+
+
+
+
+    .crate {
+      display: grid;
+
+      /* Frame dimensions */
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+
+      grid-template-areas:
+        "tl  t  tr"
+        "l   m   r"
+        "bl  b  br";
+
+      width: min(520px, 62vw);
+      height: min(520px, 62vh);
+
+      width: clamp(30px, 62vw, 800px);
+      height: clamp(30px, 62vh, 800px);
+
+
+      transform: scale(60%);
+
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    /* Generic cell styling */
+    .crate>div {
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+
+    /* Areas */
+    .tl {
+      grid-area: tl;
+      background: transparent;
+      background-image: url('./crate-parts/crate-tl.png');
+    }
+
+    .t {
+      grid-area: t;
+      background: transparent;
+      background-image: url('./crate-parts/crate-t.png');
+      margin: 0 -2px;
+    }
+
+    .tr {
+      grid-area: tr;
+      background: transparent;
+      background-image: url('./crate-parts/crate-tr.png');
+    }
+
+    .l {
+      grid-area: l;
+      background: transparent;
+      background-image: url('./crate-parts/crate-l.png');
+      margin: -2px 0;
+    }
+
+    .m,
+    .porthole {
+      grid-area: m;
+      background: rgba(186, 186, 186, 1);
+      margin: -4px;
+      display: grid;
+      place-items: center;
+
+    }
+
+    .porthole {
+      background: transparent;
+    }
+
+    .r {
+      grid-area: r;
+      background: transparent;
+      background-image: url('./crate-parts/crate-r.png');
+      margin: -2px 0;
+    }
+
+    .bl {
+      grid-area: bl;
+      background: transparent;
+      background-image: url('./crate-parts/crate-bl.png');
+    }
+
+    .b {
+      grid-area: b;
+      background: transparent;
+      background-image: url('./crate-parts/crate-b.png');
+      margin: 0 -2px;
+    }
+
+    .br {
+      grid-area: br;
+      background: transparent;
+      background-image: url('./crate-parts/crate-br.png');
+    }
+  </style>
+</head>
+
+<body>
+  <div class="crate">
+    <div class="tl"></div>
+    <div class="t"></div>
+    <div class="tr"></div>
+
+    <div class="l"></div>
+    <div class="m"><img src="./crate-parts/space-mouse-256w.webp" alt=""> </div>
+    <div class="porthole"><img src="./crate-parts/porthole.webp" alt=""></div>
+    <div class="r"></div>
+
+    <div class="bl"></div>
+    <div class="b"></div>
+    <div class="br"></div>
+  </div>
+</body>
+
+</html>

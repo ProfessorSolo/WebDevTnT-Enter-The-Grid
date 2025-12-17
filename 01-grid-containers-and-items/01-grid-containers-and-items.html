@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>01 · Grid Containers & Items</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/grid-containers-and-items.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+  <script defer src="./scripts/grid-containers-and-items.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 01 · Grid: The Second Dimension</p>
+        <h1>Grid Containers & Items</h1>
+        <p class="demo-tagline">
+          Grid is strict: the parent defines structure, and only direct children get to participate.
+          Also: <code>display: grid</code> is just intent until tracks exist.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="invisible-grid">Invisible grid</button>
+        <button class="demo-tab" data-panel="grid-items">Grid items</button>
+        <button class="demo-tab" data-panel="direct-children">Direct children only</button>
+        <button class="demo-tab" data-panel="parent-drives-layout">Parent drives layout</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — INVISIBLE GRID
+      ============================================================ -->
+      <section class="demo-panel active" id="invisible-grid">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>The invisible grid: intent without tracks</h2>
+            <p>
+              Toggle the parent between <code>display: block</code> and <code>display: grid</code>.
+              With no tracks defined, the layout looks basically identical.
+            </p>
+
+            <div class="pill-row" role="group" aria-label="Display mode">
+              <button class="pill active" data-display="block">display: block</button>
+              <button class="pill" data-display="grid">display: grid</button>
+            </div>
+
+            <div class="grid-scene" data-scene="invisible">
+              <div class="grid-track is-block" data-track>
+                <div class="tile">A</div>
+                <div class="tile">B</div>
+                <div class="tile">C</div>
+                <div class="tile">D</div>
+                <div class="tile">E</div>
+                <div class="tile">F</div>
+              </div>
+            </div>
+
+            <p class="scene-status" aria-live="polite">
+              Container: <code data-readout="display">block</code> · tracks: <code>(none)</code>
+            </p>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>/* The “switch” */
+.is-block { display: block; }
+.is-grid  { display: grid; }
+
+/* No tracks defined yet. */
+.grid-track.is-grid {
+  /* grid-template-columns: (none) */
+  /* grid-template-rows: (none) */
+}</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>
+              Grid becomes visually interesting when you define tracks. Until then,
+              <code>display: grid</code> mostly changes the formatting context — not the layout.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 02 — GRID ITEMS
+      ============================================================ -->
+      <section class="demo-panel" id="grid-items">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Grid items: the container promotes its direct children</h2>
+            <p>
+              In Grid, the container is the boss. When the parent is a grid container,
+              each <em>direct child</em> becomes a grid item.
+            </p>
+
+            <div class="grid-scene">
+              <div class="grid-track is-grid grid-items-track">
+                <div class="tile">
+                  <span class="badge badge-grid-item">Grid item</span>
+                  <span class="tile-letter">A</span>
+                </div>
+                <div class="tile">
+                  <span class="badge badge-grid-item">Grid item</span>
+                  <span class="tile-letter">B</span>
+                </div>
+                <div class="tile">
+                  <span class="badge badge-grid-item">Grid item</span>
+                  <span class="tile-letter">C</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="note">
+              No tracks yet — so these items still stack. That’s expected.
+            </p>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.layout {
+  display: grid; /* parent becomes a grid container */
+}
+
+.layout > * {
+  /* direct children are grid items */
+}</code></pre>
+
+            <h3>HTML structure</h3>
+            <pre><code>&lt;div class="layout"&gt;
+  &lt;article&gt;Grid item&lt;/article&gt;
+  &lt;article&gt;Grid item&lt;/article&gt;
+  &lt;article&gt;Grid item&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 03 — DIRECT CHILDREN ONLY
+      ============================================================ -->
+      <section class="demo-panel" id="direct-children">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Direct children only: Grid never skips levels</h2>
+            <p>
+              Nested elements do <em>not</em> become grid items just because they’re inside a grid item.
+              If you want a nested grid, you make a nested grid container.
+            </p>
+
+            <div class="grid-scene">
+              <div class="grid-track is-grid grid-items-track">
+                <div class="tile tile-wide">
+                  <span class="badge badge-grid-item">Grid item</span>
+                  <span class="tile-letter">A</span>
+
+                  <div class="inner-box">
+                    <span class="badge badge-not-item">Not a grid item</span>
+                    <span class="inner-label">Nested element</span>
+                  </div>
+                </div>
+
+                <div class="tile">
+                  <span class="badge badge-grid-item">Grid item</span>
+                  <span class="tile-letter">B</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-track { display: grid; }
+
+/* Direct children only */
+.grid-track > .tile { /* grid item */ }
+
+.tile .inner-box { /* NOT a grid item */ }</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>
+              If you catch yourself trying to “reach through” levels, stop.
+              Grid is a strict parent→child contract.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANEL 04 — PARENT DRIVES LAYOUT
+      ============================================================ -->
+      <section class="demo-panel" id="parent-drives-layout">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Parent drives layout</h2>
+            <p>
+              Grid layouts are defined on the container (rows/columns/areas). Items respond.
+              If you try to “layout” by sizing items, you’re fighting the system.
+            </p>
+
+            <div class="grid-scene">
+              <div class="grid-track is-grid parent-drives">
+                <div class="tile">
+                  <span class="badge badge-grid-item">Grid item</span>
+                  <span class="tile-letter">A</span>
+                  <span class="tile-caption">Item sizing ≠ layout</span>
+                </div>
+                <div class="tile">
+                  <span class="badge badge-grid-item">Grid item</span>
+                  <span class="tile-letter">B</span>
+                  <span class="tile-caption">Tracks come next</span>
+                </div>
+                <div class="tile">
+                  <span class="badge badge-grid-item">Grid item</span>
+                  <span class="tile-letter">C</span>
+                  <span class="tile-caption">Container defines structure</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="note">
+              Next chapter: we define tracks with <code>grid-template-columns</code> and <code>grid-template-rows</code>.
+            </p>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>/* Layout-first CSS */
+.grid {
+  display: grid;
+
+  /* The layout knobs live here:
+     grid-template-columns / rows / areas
+     gap / alignment / auto-flow
+  */
+}</code></pre>
+
+            <h3>Quick check</h3>
+            <p>
+              If you removed every single grid item, could you still describe the layout?
+              In Grid, the answer should be “yes.”
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================================
+     PANEL — KEEP LEARNING
+============================================================ -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              Grid doesn’t “do layout” until the container gives it rules. Keep drilling the mental model:
+              <strong>container defines the system</strong>; <strong>items participate</strong>.
+            </p>
+
+            <hr />
+
+            <h3>Try this in your own sandbox</h3>
+            <ul class="keep-list">
+              <li>
+                Create a container with <code>display: grid</code> and <strong>no</strong> track definitions.
+                Confirm: nothing visibly changes.
+              </li>
+              <li>
+                Add <code>gap</code> only. Observe: you may see spacing, but you still haven’t defined tracks.
+              </li>
+              <li>
+                Nest a wrapper inside a grid item. Confirm: the wrapper’s children are <em>not</em> grid items
+                unless the wrapper becomes a grid/flex container.
+              </li>
+              <li>
+                Predict before you test: “Which elements are grid items?” Then verify in DevTools.
+              </li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <p class="keep-prompt-label">Paste this into your AI assistant:</p>
+            <pre class="keep-prompt"><code>Help me practice “Grid containers vs grid items”.
+
+Give me:
+1) Three tiny HTML snippets.
+2) For each: identify the grid container, the grid items, and which elements are NOT grid items.
+3) One trick example with a nested wrapper.
+4) Short explanations (1–2 sentences each).</code></pre>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>

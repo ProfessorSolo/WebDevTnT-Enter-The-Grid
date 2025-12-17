@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>01 · Grid Tracks · Template Columns & Rows</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter styles -->
+  <link rel="stylesheet" href="./styles/grid-tracks-columns-rows.css" />
+
+  <!-- Shared JS -->
+  <script defer src="../scripts/ui.js"></script>
+
+  <!-- Chapter JS -->
+  <script defer src="./scripts/grid-tracks-columns-rows.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">CHAPTER 01 · GRID TRACKS</p>
+        <h1>Template Columns &amp; Rows</h1>
+        <p class="demo-tagline">
+          Grid is a two-dimensional layout engine — but it does <em>nothing</em> until you define tracks.
+          This chapter locks in the mechanical core: <code>grid-template-columns</code> and <code>grid-template-rows</code>.
+        </p>
+      </header>
+
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="flip-the-switch">Flip the switch</button>
+        <button class="demo-tab" data-panel="template-columns">Template columns</button>
+        <button class="demo-tab" data-panel="template-rows">Template rows</button>
+        <button class="demo-tab" data-panel="both-together">Both together</button>
+        <button class="demo-tab" data-panel="your-turn">Your turn</button>
+      </div>
+
+      <!-- =========================================================
+           TAB 1 — Flip the switch (NO visual change)
+           ========================================================= -->
+      <section class="demo-panel active" id="flip-the-switch">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Turning on Grid doesn’t magically rearrange anything</h2>
+            <p>
+              Start in <code>display: block</code>. Flip to <code>display: grid</code> —
+              still no visible change, because we have not defined any tracks.
+            </p>
+
+            <div class="scene">
+              <div class="scene-toolbar">
+                <button class="pill pill--ghost" type="button" data-noop-toggle>
+                  <span class="pill__label">display:</span>
+                  <span class="pill__value" data-noop-state>block</span>
+                </button>
+                <span class="hint">No templates yet → items remain in normal flow.</span>
+              </div>
+
+              <div class="grid-scene grid-lines--subtle noop" data-noop-scene data-mode="block">
+                <div class="grid-card grid-card--captain">A</div>
+                <div class="grid-card">B</div>
+                <div class="grid-card">C</div>
+                <div class="grid-card">D</div>
+                <div class="grid-card">E</div>
+                <div class="grid-card">F</div>
+                <div class="grid-card">G</div>
+                <div class="grid-card">H</div>
+                <div class="grid-card">I</div>
+              </div>
+
+              <p class="scene-legend">
+                Container: <code data-noop-legend>display: block;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>/* Grid alone doesn't define tracks */
+.grid-scene {
+  display: grid; /* visually identical until templates exist */
+}</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>
+              Grid becomes visible when you define tracks — not when you flip the display switch.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 2 — Template columns
+           ========================================================= -->
+      <section class="demo-panel" id="template-columns">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Template columns: define the X-axis tracks</h2>
+            <p>
+              Columns are the first mechanical lever. Rows are left alone so you can feel one axis at a time.
+            </p>
+
+            <div class="scene" data-demo="cols">
+              <div class="scene-toolbar">
+                <div class="pill-row">
+                  <button class="pill active" type="button" data-cols="repeat(3, 1fr)">repeat(3, 1fr)</button>
+                  <button class="pill" type="button" data-cols="120px 1fr 2fr">120px 1fr 2fr</button>
+                  <button class="pill" type="button" data-cols="minmax(140px, 1fr) 1fr 2fr">minmax(140px, 1fr) 1fr 2fr</button>
+                </div>
+              </div>
+
+              <div class="grid-scene grid-lines--subtle is-grid" data-scene>
+                <div class="grid-card grid-card--captain">A</div>
+                <div class="grid-card">B</div>
+                <div class="grid-card">C</div>
+                <div class="grid-card">D</div>
+                <div class="grid-card">E</div>
+                <div class="grid-card">F</div>
+                <div class="grid-card">G</div>
+                <div class="grid-card">H</div>
+                <div class="grid-card">I</div>
+              </div>
+
+              <p class="scene-legend">
+                <code>grid-template-columns: <span data-live-cols>repeat(3, 1fr)</span>;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 3 — Template rows
+           ========================================================= -->
+      <section class="demo-panel" id="template-rows">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Template rows: define the Y-axis tracks</h2>
+            <p>
+              Now we lock columns and swap row recipes. Rows don’t care about your columns.
+            </p>
+
+            <div class="scene" data-demo="rows">
+              <div class="scene-toolbar">
+                <div class="pill-row">
+                  <button class="pill active" type="button" data-rows="repeat(3, 110px)">repeat(3, 110px)</button>
+                  <button class="pill" type="button" data-rows="70px 140px 70px">70px 140px 70px</button>
+                  <button class="pill" type="button" data-rows="minmax(80px, 1fr) 1fr minmax(80px, 1fr)">minmax(80px, 1fr) 1fr minmax(80px, 1fr)</button>
+                </div>
+              </div>
+
+              <div class="grid-scene grid-lines--subtle is-grid" data-scene>
+                <div class="grid-card grid-card--captain">A</div>
+                <div class="grid-card">B</div>
+                <div class="grid-card">C</div>
+                <div class="grid-card">D</div>
+                <div class="grid-card">E</div>
+                <div class="grid-card">F</div>
+                <div class="grid-card">G</div>
+                <div class="grid-card">H</div>
+                <div class="grid-card">I</div>
+              </div>
+
+              <p class="scene-legend">
+                <code>grid-template-rows: <span data-live-rows>repeat(3, 110px)</span>;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 110px);
+}</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 4 — Both together
+           ========================================================= -->
+      <section class="demo-panel" id="both-together">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Both together: the matrix appears</h2>
+            <p>
+              When both axes are explicit, Grid stops feeling mystical and becomes mechanical.
+            </p>
+
+            <div class="scene" data-demo="both">
+              <div class="scene-toolbar scene-toolbar--stack">
+
+                <div class="control-row">
+                  <span class="control-label">Columns</span>
+                  <div class="pill-row">
+                    <button class="pill active" type="button" data-cols="repeat(3, 1fr)">repeat(3, 1fr)</button>
+                    <button class="pill" type="button" data-cols="140px 1fr 2fr">140px 1fr 2fr</button>
+                    <button class="pill" type="button" data-cols="minmax(120px, 1fr) 2fr 1fr">minmax(120px, 1fr) 2fr 1fr</button>
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <span class="control-label">Rows</span>
+                  <div class="pill-row">
+                    <button class="pill active" type="button" data-rows="repeat(3, 110px)">repeat(3, 110px)</button>
+                    <button class="pill" type="button" data-rows="80px 160px 80px">80px 160px 80px</button>
+                    <button class="pill" type="button" data-rows="minmax(90px, 1fr) 1fr minmax(90px, 1fr)">minmax(90px, 1fr) 1fr minmax(90px, 1fr)</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="grid-scene grid-lines--subtle is-grid" data-scene>
+                <div class="grid-card grid-card--captain">A</div>
+                <div class="grid-card">B</div>
+                <div class="grid-card">C</div>
+                <div class="grid-card">D</div>
+                <div class="grid-card">E</div>
+                <div class="grid-card">F</div>
+                <div class="grid-card">G</div>
+                <div class="grid-card">H</div>
+                <div class="grid-card">I</div>
+              </div>
+
+              <p class="scene-legend">
+                <code>grid-template-columns: <span data-live-cols>repeat(3, 1fr)</span>;</code>
+                <span class="legend-divider">·</span>
+                <code>grid-template-rows: <span data-live-rows>repeat(3, 110px)</span>;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 110px);
+}</code></pre>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 5 — Your turn
+           ========================================================= -->
+      <section class="demo-panel" id="your-turn">
+        <div class="demo-layout">
+
+          <div class="demo-preview">
+            <h2>Your turn: type the track recipes</h2>
+            <p>
+              Write your own track strings. If the browser rejects one, you'll see a warning and your last valid value stays in place.
+            </p>
+
+            <div class="scene" data-demo="your-turn">
+              <form class="grid-form" data-form>
+                <label class="field">
+                  <span class="field__label">grid-template-columns</span>
+                  <input class="field__input" name="cols" value="repeat(3, 1fr)" spellcheck="false" />
+                </label>
+
+                <label class="field">
+                  <span class="field__label">grid-template-rows</span>
+                  <input class="field__input" name="rows" value="repeat(3, 110px)" spellcheck="false" />
+                </label>
+
+                <label class="field field--slider">
+                  <span class="field__label">Scene width</span>
+                  <input class="field__range" type="range" min="320" max="980" value="720" data-width />
+                  <span class="field__value"><span data-width-value>720</span>px</span>
+                </label>
+
+                <div class="field field--actions">
+                  <button class="pill" type="button" data-apply>Apply</button>
+                  <button class="pill pill--ghost" type="button" data-reset>Reset</button>
+                  <span class="field__warn" role="status" aria-live="polite" data-warn></span>
+                </div>
+              </form>
+
+              <div class="grid-scene grid-lines--subtle is-grid" data-scene style="width: 720px;">
+                <div class="grid-card grid-card--captain">A</div>
+                <div class="grid-card">B</div>
+                <div class="grid-card">C</div>
+                <div class="grid-card">D</div>
+                <div class="grid-card">E</div>
+                <div class="grid-card">F</div>
+                <div class="grid-card">G</div>
+                <div class="grid-card">H</div>
+                <div class="grid-card">I</div>
+              </div>
+
+              <p class="scene-legend">
+                <code>grid-template-columns: <span data-live-cols>repeat(3, 1fr)</span>;</code>
+                <span class="legend-divider">·</span>
+                <code>grid-template-rows: <span data-live-rows>repeat(3, 110px)</span>;</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Full container (this tab only)</h3>
+            <pre><code>.grid-scene {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 110px);
+}</code></pre>
+
+            <h3>Footgun</h3>
+            <p>
+              If nothing changes, double-check which axis you edited. Columns and rows are separate track lists.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+
+
+    </article>
+  </main>
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+</body>
+
+</html>

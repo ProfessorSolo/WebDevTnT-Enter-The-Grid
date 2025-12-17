@@ -1,0 +1,54 @@
+/* styles/grid-fr-units.css */
+
+.grid-scene {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.35);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.18) inset;
+  display: grid;
+  grid-auto-rows: 84px;
+  gap: 18px;
+}
+
+.grid-scene--mix {
+  grid-auto-rows: 92px;
+}
+
+.grid-item {
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.92);
+  background: linear-gradient(135deg,
+    rgba(167, 139, 250, 0.22),
+    rgba(34, 211, 238, 0.18),
+    rgba(244, 114, 182, 0.18)
+  );
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.10) inset;
+}
+
+.demo-stage {
+  margin-top: 0.8rem;
+}
+
+.scene-readout {
+  margin-top: 0.65rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.scene-readout__label {
+  color: rgba(226, 232, 240, 0.9);
+  margin-right: 0.5rem;
+}
+
+.scene-readout__value {
+  color: rgba(255, 255, 255, 0.95);
+}

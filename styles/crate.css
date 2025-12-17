@@ -1,0 +1,166 @@
+/* /styles/crate.css
+   Repo-wide crate skin (assets in /images)
+*/
+
+:root {
+  --crate-part: 150px;
+  --crate-inset: 28px;
+
+  --crate-corner: url('../images/crate-corner.png');
+  --crate-edge: url('../images/crate-edge.png');
+}
+
+/* Base */
+.crate {
+  position: relative;
+  border-radius: 18px;
+
+  /* minimal inset; frame lives on top layer, not as padding */
+  padding: var(--crate-inset);
+
+  background: rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+
+  resize: both;
+  overflow: auto;
+
+  min-width: 420px;
+  min-height: 320px;
+  max-width: 100%;
+}
+
+.crate--big {
+  min-width: 620px;
+  min-height: 420px;
+}
+
+/* Skin parts */
+.crate-corner,
+.crate-edge,
+.crate-mouse {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.crate > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Corners */
+.crate-corner {
+  width: var(--crate-part);
+  height: var(--crate-part);
+  background-image: var(--crate-corner);
+  background-size: var(--crate-part) var(--crate-part);
+  background-repeat: no-repeat;
+
+  opacity: 0.98;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 14px rgba(255, 0, 170, 0.25));
+}
+
+.crate-corner.tl {
+  top: 0;
+  left: 0;
+  transform: rotate(0deg);
+}
+.crate-corner.tr {
+  top: 0;
+  right: 0;
+  transform: rotate(90deg);
+  transform-origin: center;
+}
+.crate-corner.br {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+  transform-origin: center;
+}
+.crate-corner.bl {
+  bottom: 0;
+  left: 0;
+  transform: rotate(270deg);
+  transform-origin: center;
+}
+
+/* Edges
+   Assumes edge art base orientation is LEFT edge (vertical).
+   We rotate the art inside ::before so repeat direction is correct.
+*/
+/* ===== EDGES (TOP-EDGE BASE ART) ===== */
+
+.crate-edge {
+  background-image: var(--crate-edge);
+  background-size: var(--crate-part) var(--crate-part);
+  background-repeat: repeat-x;
+
+  opacity: 0.95;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 12px rgba(255, 0, 170, 0.18));
+}
+
+/* TOP — native orientation */
+.crate-edge.top {
+  top: 0;
+  left: var(--crate-part);
+  right: var(--crate-part);
+  height: var(--crate-part);
+}
+
+/* BOTTOM — flip 180 */
+.crate-edge.bottom {
+  bottom: 0;
+  left: var(--crate-part);
+  right: var(--crate-part);
+  height: var(--crate-part);
+  transform: rotate(180deg);
+  transform-origin: center;
+}
+
+/* LEFT — rotate CCW */
+.crate-edge.left {
+  left: 0;
+  top: var(--crate-part);
+  bottom: var(--crate-part);
+  width: var(--crate-part);
+
+  transform: rotate(-90deg);
+  transform-origin: top left;
+}
+
+/* RIGHT — rotate CW */
+.crate-edge.right {
+  right: 0;
+  top: var(--crate-part);
+  bottom: var(--crate-part);
+  width: var(--crate-part);
+
+  transform: rotate(90deg);
+  transform-origin: top right;
+}
+
+/* Mouse */
+.crate-mouse {
+  left: 22px;
+  top: 22px;
+  width: 96px;
+  height: auto;
+  opacity: 0.95;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+}
+
+/* DEBUG: make crate parts loud */
+.crate {
+  outline: 6px solid lime !important;
+}
+.crate-edge {
+  outline: 6px solid red !important;
+  background-color: rgba(255, 0, 0, 0.25) !important;
+}
+.crate-corner {
+  outline: 6px solid cyan !important;
+  background-color: rgba(0, 255, 255, 0.15) !important;
+}

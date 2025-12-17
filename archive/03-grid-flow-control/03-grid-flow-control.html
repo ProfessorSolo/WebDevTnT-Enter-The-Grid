@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebDevTnT • Grid Matrix • 03 · Grid Flow Control</title>
+
+  <!-- Shared styles (repo root) -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter styles -->
+  <link rel="stylesheet" href="./styles/grid-flow-control.css" />
+
+  <!-- Shared scripts -->
+  <script defer src="../scripts/ui.js"></script>
+
+  <!-- Chapter scripts -->
+  <script defer src="./scripts/grid-flow-control.js"></script>
+</head>
+
+<body class="tnt">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand-left">
+        <span class="brand-title">Professor Solo · WebDevTnT</span>
+      </div>
+
+      <nav class="brand-right" aria-label="Primary">
+        <a class="brand-chip brand-chip--hot" href="#" aria-label="Lesson">Lesson</a>
+        <a class="brand-chip brand-chip--cool" href="#" aria-label="Demos">Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <article class="chapter glass-dark">
+      <header class="chapter-head">
+        <p class="chapter-kicker">CHAPTER 03 · GRID FLOW CONTROL</p>
+        <h1 class="chapter-title">grid-auto-flow</h1>
+        <p class="chapter-subtitle">Tracks define the map. Flow decides the route.</p>
+      </header>
+
+      <nav class="demo-tabs" aria-label="Demo tabs">
+        <button class="demo-tab is-active" type="button" data-panel="default-flow">Default flow</button>
+        <button class="demo-tab" type="button" data-panel="column-flow">Column flow</button>
+        <button class="demo-tab" type="button" data-panel="dense-packing">Dense packing</button>
+        <button class="demo-tab" type="button" data-panel="flow-vs-structure">Flow vs structure</button>
+        <button class="demo-tab" type="button" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </nav>
+
+      <!-- ===========================================================
+           PANEL: Default flow
+           =========================================================== -->
+      <section class="demo-panel is-active" id="default-flow">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Default flow (row)</h2>
+            <p class="demo-lede">
+              Items place left → right, top → bottom. This is the grid you already expect.
+            </p>
+
+            <div class="scene-frame">
+              <div class="grid-scene" data-scene style="grid-auto-flow: row;">
+                <div class="grid-card">A</div><div class="grid-card">B</div><div class="grid-card">C</div>
+                <div class="grid-card">D</div><div class="grid-card">E</div><div class="grid-card">F</div>
+                <div class="grid-card">G</div><div class="grid-card">H</div><div class="grid-card">I</div>
+              </div>
+              <p class="scene-legend">
+                <span class="mono">grid-auto-flow:</span> <code class="mono">row</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 90px;
+  gap: 0.75rem;
+
+  grid-auto-flow: row; /* default */
+}</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>Flow is placement order. No track changes here — just how the auto-placer walks the grid.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           PANEL: Column flow
+           =========================================================== -->
+      <section class="demo-panel" id="column-flow">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Column flow</h2>
+            <p class="demo-lede">Same tracks. Completely different placement order.</p>
+
+            <div class="pill-row" role="group" aria-label="Flow axis">
+              <button class="pill is-active" type="button" data-flow="row">row</button>
+              <button class="pill" type="button" data-flow="column">column</button>
+            </div>
+
+            <div class="scene-frame">
+              <div class="grid-scene" data-scene style="grid-auto-flow: row;">
+                <div class="grid-card">A</div><div class="grid-card">B</div><div class="grid-card">C</div>
+                <div class="grid-card">D</div><div class="grid-card">E</div><div class="grid-card">F</div>
+                <div class="grid-card">G</div><div class="grid-card">H</div><div class="grid-card">I</div>
+              </div>
+              <p class="scene-legend">
+                <span class="mono">grid-auto-flow:</span> <code class="mono" data-live-flow>row</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>/* same grid tracks */
+.grid-scene {
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 90px;
+}
+
+/* but the placer walks columns first */
+.grid-scene { grid-auto-flow: column; }</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>When the flow axis flips, placement order flips — but the grid structure remains the same.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           PANEL: Dense packing
+           =========================================================== -->
+      <section class="demo-panel" id="dense-packing">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Dense packing</h2>
+            <p class="demo-lede">Grid may backfill gaps — at the cost of visual order.</p>
+
+            <div class="pill-row" role="group" aria-label="Dense toggle">
+              <button class="pill is-active" type="button" data-dense="off">normal</button>
+              <button class="pill" type="button" data-dense="on">dense</button>
+            </div>
+
+            <div class="scene-frame">
+              <div class="grid-scene" data-scene style="grid-auto-flow: row;">
+                <div class="grid-card">A</div>
+                <div class="grid-card grid-card--span">B (span 2)</div>
+                <div class="grid-card">C</div>
+                <div class="grid-card">D</div>
+                <div class="grid-card grid-card--span">E (span 2)</div>
+                <div class="grid-card">F</div>
+                <div class="grid-card">G</div>
+                <div class="grid-card">H</div>
+                <div class="grid-card">I</div>
+              </div>
+              <p class="scene-legend">
+                <span class="mono">grid-auto-flow:</span>
+                <code class="mono">row</code>
+                <span class="mono" data-live-dense></span>
+              </p>
+            </div>
+
+            <p class="demo-footgun">
+              Footgun: <strong>dense</strong> can make items appear out-of-order compared to DOM order.
+              Use it for packing, not meaning.
+            </p>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>/* dense = backfill holes when possible */
+.grid-scene { grid-auto-flow: row dense; }
+
+/* create holes by spanning */
+.grid-card--span { grid-column: span 2; }</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>Dense is a packing strategy. It doesn’t “reorder the DOM” — but it can reorder what users see.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           PANEL: Flow vs structure
+           =========================================================== -->
+      <section class="demo-panel" id="flow-vs-structure">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Flow vs structure</h2>
+            <p class="demo-lede">
+              Tracks define the grid. Flow defines the placement walk. Don’t confuse steering with construction.
+            </p>
+
+            <div class="scene-frame">
+              <div class="compare">
+                <div class="compare-col">
+                  <p class="compare-title mono">grid-auto-flow: row</p>
+                  <div class="grid-scene" data-scene style="grid-auto-flow: row;">
+                    <div class="grid-card">A</div><div class="grid-card">B</div><div class="grid-card">C</div>
+                    <div class="grid-card">D</div><div class="grid-card">E</div><div class="grid-card">F</div>
+                    <div class="grid-card">G</div><div class="grid-card">H</div><div class="grid-card">I</div>
+                  </div>
+                </div>
+
+                <div class="compare-col">
+                  <p class="compare-title mono">grid-auto-flow: column</p>
+                  <div class="grid-scene" data-scene style="grid-auto-flow: column;">
+                    <div class="grid-card">A</div><div class="grid-card">B</div><div class="grid-card">C</div>
+                    <div class="grid-card">D</div><div class="grid-card">E</div><div class="grid-card">F</div>
+                    <div class="grid-card">G</div><div class="grid-card">H</div><div class="grid-card">I</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>/* structure (tracks) */
+grid-template-columns: repeat(3, 1fr);
+grid-auto-rows: 90px;
+
+/* steering (flow) */
+grid-auto-flow: row;     /* default */
+grid-auto-flow: column;  /* alternate */</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>Flow changes placement order, not the track definitions.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===========================================================
+           PANEL: Keep learning
+           =========================================================== -->
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p class="demo-lede">
+              You’ve seen Grid’s autopilot. Now go break it on purpose — and learn to steer it.
+            </p>
+
+            <div class="keep-learning">
+              <h3>Try this in your own sandbox</h3>
+              <ul>
+                <li>Start with a 3×3 grid. Set <code>grid-auto-flow: row</code>. Add 12 items. Predict where the 10th lands.</li>
+                <li>Switch to <code>grid-auto-flow: column</code>. Same tracks — new route. Explain the new reading order.</li>
+                <li>Create gaps: make every 3rd item <code>grid-column: span 2</code>. Toggle <code>dense</code> and watch backfill behavior.</li>
+                <li>Accessibility check: keep DOM order meaningful. Avoid relying on <code>dense</code> for “story order.”</li>
+              </ul>
+
+              <h3>AI prompt you can steal</h3>
+              <pre><code>Help me practice grid-auto-flow.
+
+Give me:
+- 3 mini layouts (row, column, row dense)
+- a prediction question before each change
+- an explanation of why dense can reorder visuals
+- one challenge where I must pick the right flow for a described UI</code></pre>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 90px;
+
+  /* the steering wheel */
+  grid-auto-flow: row | column | row dense;
+}</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>Flow is placement order. Dense is packing efficiency — useful, but potentially surprising.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>Professor Solo · WebDevTnT</span>
+      <span>© 2025 Josh Solomon</span>
+    </div>
+  </footer>
+</body>
+</html>

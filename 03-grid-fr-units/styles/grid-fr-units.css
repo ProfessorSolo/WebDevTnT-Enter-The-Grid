@@ -1,0 +1,75 @@
+/* Chapter 02 — grid-template-columns & rows */
+
+.grid-scene {
+  width: min(56rem, 100%);
+  margin: 0 auto;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: rgba(2, 6, 23, 0.18);
+  box-shadow:
+    0 0 0 1px rgba(148, 163, 184, 0.35),
+    0 22px 70px rgba(0, 0, 0, 0.35) inset;
+}
+
+/* Subtle internal grid hint (keep it quiet — page already has grid bg) */
+.grid-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0.22;
+}
+
+.grid-scene {
+  position: relative;
+}
+
+.grid-scene.is-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.grid-scene.is-grid::before {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.10) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.10) 0 1px, transparent 1px 24px);
+}
+
+.grid-item {
+  height: 84px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.95);
+  background: linear-gradient(90deg,
+    rgba(79, 70, 229, 0.26),
+    rgba(34, 211, 238, 0.22),
+    rgba(236, 72, 153, 0.18)
+  );
+  box-shadow:
+    0 0 0 1px rgba(148, 163, 184, 0.32),
+    0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.demo-controls {
+  margin-top: 0.75rem;
+}
+
+.control-hint {
+  color: rgba(226, 232, 240, 0.8);
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+/* Range + select tweaks (shared styles do most of the work) */
+.range {
+  width: min(260px, 38vw);
+}
+
+.select {
+  width: min(260px, 42vw);
+}

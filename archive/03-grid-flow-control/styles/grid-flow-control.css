@@ -1,0 +1,157 @@
+/* ==========================================================
+   03 · Grid Flow Control (Chapter CSS)
+   - On brand: pills, scenes, chrome
+   - No overrides of shared layout; only local components
+   ========================================================== */
+
+.demo-lede{
+  max-width: 80ch;
+}
+
+/* Make sure tab row aligns with our system even if shared CSS changes */
+.demo-tabs{
+  margin: 1.25rem 0 1.35rem;
+}
+
+/* ----------------------------------------------------------
+   Pills (interactive controls inside panels)
+   ---------------------------------------------------------- */
+.pill-row{
+  display:flex;
+  gap:0.5rem;
+  flex-wrap:wrap;
+  align-items:center;
+  margin:0.45rem 0 0.75rem;
+}
+
+.pill{
+  appearance:none;
+  border:1px solid rgba(255,255,255,0.20);
+  background:rgba(255,255,255,0.10);
+  color:rgba(255,255,255,0.92);
+  padding:0.45rem 0.75rem;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:900;
+  letter-spacing:0.02em;
+  transition:transform 120ms ease, background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.pill:hover{
+  transform:translateY(-1px);
+  background:rgba(255,255,255,0.14);
+  border-color:rgba(255,255,255,0.28);
+}
+
+.pill.is-active,
+.pill[aria-pressed="true"]{
+  background:rgba(255,255,255,0.20);
+  border-color:rgba(255,255,255,0.45);
+  box-shadow:0 0 0 3px rgba(255,0,170,0.12);
+}
+
+/* ----------------------------------------------------------
+   Scene + grid cards
+   ---------------------------------------------------------- */
+.scene-frame{
+  border-radius:18px;
+  padding:0.95rem;
+  background:rgba(0,0,0,0.10);
+  border:1px solid rgba(255,255,255,0.10);
+}
+
+.grid-scene{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  grid-auto-rows:90px;
+  gap:0.75rem;
+
+  border-radius:18px;
+  padding:1rem;
+  background:rgba(0,0,0,0.12);
+  border:1px solid rgba(255,255,255,0.10);
+}
+
+.grid-card{
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  font-weight:900;
+  letter-spacing:0.10em;
+  text-transform:uppercase;
+
+  background:rgba(255,255,255,0.18);
+  border:1px solid rgba(255,255,255,0.22);
+  box-shadow:0 10px 22px rgba(0,0,0,0.22);
+}
+
+.grid-card--span{
+  grid-column:span 2;
+}
+
+.scene-legend{
+  margin:0.75rem 0 0;
+  opacity:0.92;
+}
+
+.demo-footgun{
+  margin: 0.85rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(0,0,0,0.12);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+/* ----------------------------------------------------------
+   Flow vs structure comparison
+   ---------------------------------------------------------- */
+.compare{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 900px){
+  .compare{
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.compare-title{
+  margin: 0 0 0.5rem;
+  opacity: 0.92;
+}
+
+/* ----------------------------------------------------------
+   Keep learning
+   ---------------------------------------------------------- */
+.keep-learning{
+  margin-top: 0.85rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.10);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.keep-learning h3{
+  margin: 0 0 0.5rem;
+}
+
+.keep-learning ul{
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+}
+
+.keep-learning li{
+  margin: 0.35rem 0;
+  line-height: 1.4;
+}
+
+.keep-learning pre{
+  margin: 0;
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.10);
+  overflow: auto;
+}

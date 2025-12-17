@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 03 · fr Units</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter styles -->
+  <link rel="stylesheet" href="./styles/grid-fr-units.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="brand-mark">Professor Solo · WebDevTnT</div>
+      <nav class="top-links" aria-label="Primary">
+        <a class="top-link top-link--lesson" href="#" aria-label="Lesson">Lesson</a>
+        <a class="top-link top-link--demos" href="#" aria-label="Demos">Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <article class="chapter glass-dark">
+      <header class="chapter__header">
+        <div class="chapter__kicker">CHAPTER 03 · GRID TRACKS</div>
+        <h1 class="chapter__title">fr Units</h1>
+        <p class="chapter__lede">
+          Percent tracks are tied to the container. <code>fr</code> tracks divide the <em>remaining</em> space — and that’s the whole trick.
+        </p>
+      </header>
+
+      <div class="demo-tabs" role="tablist" aria-label="fr units demo tabs">
+        <button class="demo-tab is-active" role="tab" aria-selected="true" data-panel="fixed">Fixed tracks</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-panel="percent">Percent tracks</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-panel="fr">Meet fr</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-panel="mix">Mixing tracks</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <section class="demo-panel is-active" data-panel="fixed" role="tabpanel">
+        <h2 class="demo-title">Fixed tracks (px)</h2>
+        <p class="demo-subtitle">Great for certainty. Terrible for flexibility.</p>
+
+        <div class="demo-controls">
+          <div class="control-group">
+            <div class="control-label">Container width</div>
+            <input class="range" type="range" min="420" max="980" value="860" data-range="fixed-width" />
+            <div class="control-readout"><span data-readout="fixed-width">860</span>px</div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Template</div>
+            <div class="pill-group" role="group" aria-label="Fixed templates">
+              <button class="pill-btn is-active" data-fixed-template="240,240,240">240px × 3</button>
+              <button class="pill-btn" data-fixed-template="160,320,160">160 / 320 / 160</button>
+              <button class="pill-btn" data-fixed-template="300,300,300">300px × 3</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-stage">
+          <div class="grid-scene" data-scene="fixed">
+            <div class="grid-item">A</div><div class="grid-item">B</div><div class="grid-item">C</div>
+            <div class="grid-item">D</div><div class="grid-item">E</div><div class="grid-item">F</div>
+            <div class="grid-item">G</div><div class="grid-item">H</div><div class="grid-item">I</div>
+          </div>
+          <div class="scene-readout" aria-live="polite">
+            <span class="scene-readout__label">Computed columns:</span>
+            <span class="scene-readout__value" data-cols="fixed">—</span>
+          </div>
+        </div>
+
+        <div class="demo-code">
+          <h3 class="code-title">Key CSS</h3>
+          <pre class="code-block"><code>.grid-scene {
+  display: grid;
+  grid-template-columns: 240px 240px 240px;
+}</code></pre>
+          <div class="teaching-point">
+            Fixed tracks don’t negotiate. If the container shrinks, the grid can overflow — because the tracks refuse to get smaller.
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-panel" data-panel="percent" role="tabpanel">
+        <h2 class="demo-title">Percent tracks (%)</h2>
+        <p class="demo-subtitle">These tracks scale with the container — but they do not “share leftovers”.</p>
+
+        <div class="demo-controls">
+          <div class="control-group">
+            <div class="control-label">Container width</div>
+            <input class="range" type="range" min="420" max="980" value="860" data-range="percent-width" />
+            <div class="control-readout"><span data-readout="percent-width">860</span>px</div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Template</div>
+            <div class="pill-group" role="group" aria-label="Percent templates">
+              <button class="pill-btn is-active" data-percent-template="33,34,33">33% / 34% / 33%</button>
+              <button class="pill-btn" data-percent-template="25,50,25">25% / 50% / 25%</button>
+              <button class="pill-btn" data-percent-template="20,60,20">20% / 60% / 20%</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-stage">
+          <div class="grid-scene" data-scene="percent">
+            <div class="grid-item">A</div><div class="grid-item">B</div><div class="grid-item">C</div>
+            <div class="grid-item">D</div><div class="grid-item">E</div><div class="grid-item">F</div>
+            <div class="grid-item">G</div><div class="grid-item">H</div><div class="grid-item">I</div>
+          </div>
+          <div class="scene-readout" aria-live="polite">
+            <span class="scene-readout__label">Computed columns:</span>
+            <span class="scene-readout__value" data-cols="percent">—</span>
+          </div>
+        </div>
+
+        <div class="demo-code">
+          <h3 class="code-title">Key CSS</h3>
+          <pre class="code-block"><code>.grid-scene {
+  display: grid;
+  grid-template-columns: 25% 50% 25%;
+}</code></pre>
+          <div class="teaching-point">
+            Percent tracks are tied to the container width. They resize — but they don’t automatically “give” extra space to one track the way <code>fr</code> does.
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-panel" data-panel="fr" role="tabpanel">
+        <h2 class="demo-title">Meet <code>fr</code></h2>
+        <p class="demo-subtitle"><code>fr</code> divides remaining space after fixed stuff (and gaps) are paid for.</p>
+
+        <div class="demo-controls">
+          <div class="control-group">
+            <div class="control-label">Container width</div>
+            <input class="range" type="range" min="420" max="980" value="860" data-range="fr-width" />
+            <div class="control-readout"><span data-readout="fr-width">860</span>px</div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Ratio</div>
+            <div class="pill-group" role="group" aria-label="fr ratios">
+              <button class="pill-btn is-active" data-fr-template="1,1,1">1fr · 1fr · 1fr</button>
+              <button class="pill-btn" data-fr-template="1,2,1">1fr · 2fr · 1fr</button>
+              <button class="pill-btn" data-fr-template="2,1,1">2fr · 1fr · 1fr</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Gap</div>
+            <input class="range" type="range" min="0" max="36" value="18" data-range="fr-gap" />
+            <div class="control-readout"><span data-readout="fr-gap">18</span>px</div>
+          </div>
+        </div>
+
+        <div class="demo-stage">
+          <div class="grid-scene" data-scene="fr">
+            <div class="grid-item">A</div><div class="grid-item">B</div><div class="grid-item">C</div>
+            <div class="grid-item">D</div><div class="grid-item">E</div><div class="grid-item">F</div>
+            <div class="grid-item">G</div><div class="grid-item">H</div><div class="grid-item">I</div>
+          </div>
+          <div class="scene-readout" aria-live="polite">
+            <span class="scene-readout__label">Computed columns:</span>
+            <span class="scene-readout__value" data-cols="fr">—</span>
+          </div>
+        </div>
+
+        <div class="demo-code">
+          <h3 class="code-title">Key CSS</h3>
+          <pre class="code-block"><code>.grid-scene {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 18px;
+}</code></pre>
+          <div class="teaching-point">
+            Think “space budget”. After fixed costs (padding, gaps, fixed tracks), <code>fr</code> splits what’s left using ratios.
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-panel" data-panel="mix" role="tabpanel">
+        <h2 class="demo-title">Mixing fixed + <code>fr</code></h2>
+        <p class="demo-subtitle">Fixed tracks take their cut first. Then <code>fr</code> divides the leftovers.</p>
+
+        <div class="demo-controls">
+          <div class="control-group">
+            <div class="control-label">Container width</div>
+            <input class="range" type="range" min="420" max="980" value="860" data-range="mix-width" />
+            <div class="control-readout"><span data-readout="mix-width">860</span>px</div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Template</div>
+            <div class="pill-group" role="group" aria-label="Mixed templates">
+              <button class="pill-btn is-active" data-mix-template="160px 1fr 2fr 1fr">160px · 1fr · 2fr · 1fr</button>
+              <button class="pill-btn" data-mix-template="1fr 240px 1fr">1fr · 240px · 1fr</button>
+              <button class="pill-btn" data-mix-template="220px 1fr 1fr">220px · 1fr · 1fr</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Gap</div>
+            <input class="range" type="range" min="0" max="36" value="18" data-range="mix-gap" />
+            <div class="control-readout"><span data-readout="mix-gap">18</span>px</div>
+          </div>
+        </div>
+
+        <div class="demo-stage">
+          <div class="grid-scene grid-scene--mix" data-scene="mix">
+            <div class="grid-item">A</div><div class="grid-item">B</div><div class="grid-item">C</div><div class="grid-item">D</div>
+            <div class="grid-item">E</div><div class="grid-item">F</div><div class="grid-item">G</div><div class="grid-item">H</div>
+          </div>
+          <div class="scene-readout" aria-live="polite">
+            <span class="scene-readout__label">Computed columns:</span>
+            <span class="scene-readout__value" data-cols="mix">—</span>
+          </div>
+        </div>
+
+        <div class="demo-code">
+          <h3 class="code-title">Key CSS</h3>
+          <pre class="code-block"><code>.grid-scene {
+  display: grid;
+  grid-template-columns: 160px 1fr 2fr 1fr;
+}</code></pre>
+          <div class="teaching-point">
+            If your <code>fr</code> tracks feel “smaller than expected”, check for fixed tracks and gaps — they reduce what’s left to divide.
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-panel demo-layout--stacked" data-panel="keep-learning" role="tabpanel">
+        <h2 class="demo-title">p.s. › Keep Learning</h2>
+        <p class="demo-subtitle">A few drills to make <code>fr</code> feel automatic.</p>
+
+        <h3 class="keep-h3">Try this in your own sandbox</h3>
+        <ul class="keep-list">
+          <li>Build <code>grid-template-columns: 200px 1fr 1fr</code>. Slowly resize the container and predict which tracks change.</li>
+          <li>Keep the same template, then add <code>gap</code>. Explain why each <code>fr</code> column gets slightly smaller.</li>
+          <li>Swap <code>1fr 2fr 1fr</code> for <code>1fr 1fr 1fr</code>. Describe what <em>actually</em> changes: ratios, not “pixels”.</li>
+          <li>Make a 4‑column grid: <code>120px 1fr 2fr 1fr</code>. Before resizing, predict which column stays stable.</li>
+        </ul>
+
+        <div class="keep-prompt-label">AI prompt you can steal</div>
+        <pre class="keep-prompt">Help me practice CSS Grid <code>fr</code> units.
+
+Give me:
+1) Three different <code>grid-template-columns</code> examples that use <code>fr</code>.
+2) For each example, explain in 1–2 sentences what “remaining space” means.
+3) One mini quiz question per example where I must predict which columns change when the container shrinks.</pre>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>Professor Solo · WebDevTnT</div>
+      <div>© 2025 Josh Solomon</div>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script src="../scripts/ui.js" defer></script>
+  <!-- Chapter JS -->
+  <script src="./scripts/grid-fr-units.js" defer></script>
+</body>
+</html>

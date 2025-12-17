@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebDevTnT • Grid — Template Columns & Rows</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter styles -->
+  <link rel="stylesheet" href="./styles/grid-template-columns-and-rows.css" />
+</head>
+
+<body class="demo-body">
+  <header class="demo-topbar">
+    <div class="demo-topbar__left">
+      <div class="brand-mark">Professor Solo • WebDevTnT</div>
+    </div>
+    <div class="demo-topbar__right">
+      <a class="pill pill--accent" href="#" aria-label="Open lesson">Lesson</a>
+      <a class="pill pill--soft" href="#" aria-label="Back to demos">Demos</a>
+    </div>
+  </header>
+
+  <main class="demo-shell">
+    <article class="demo-stage glass-dark">
+      <header class="demo-header">
+        <div class="demo-kicker">CHAPTER 02 · GRID TRACKS</div>
+        <h1 class="demo-title">Template Columns &amp; Rows</h1>
+        <p class="demo-subtitle">
+          Grid is two-dimensional — but it stays invisible until you define tracks.
+          This chapter locks in the mechanical core: <code>grid-template-columns</code> and <code>grid-template-rows</code>.
+        </p>
+      </header>
+
+      <nav class="demo-tabs" aria-label="Demo tabs">
+        <button class="tab is-active" data-tab="switch">Flip the switch</button>
+        <button class="tab" data-tab="cols">Template columns</button>
+        <button class="tab" data-tab="rows">Template rows</button>
+        <button class="tab" data-tab="both">Both together</button>
+        <button class="tab" data-tab="keep">p.s. › Keep Learning</button>
+      </nav>
+
+      <!-- PANEL: Flip the switch -->
+      <section class="demo-panel is-active" data-panel="switch">
+        <h2>Turning on Grid doesn’t magically rearrange anything</h2>
+        <p class="demo-lead">
+          Start in <code>display: block</code>. Flip to <code>display: grid</code> — still no visible change, because we haven’t defined any tracks.
+        </p>
+
+        <div class="demo-controls">
+          <div class="control-group">
+            <div class="control-label">display</div>
+            <div class="pill-group" role="group" aria-label="Display mode">
+              <button class="pill-btn is-active" data-display="block">block</button>
+              <button class="pill-btn" data-display="grid">grid</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Explain it</div>
+            <div class="control-hint">Grid needs tracks. Without templates, auto-placement looks like normal flow.</div>
+          </div>
+        </div>
+
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <div class="grid-scene" id="gridScene">
+              <div class="grid-item">A</div><div class="grid-item">B</div><div class="grid-item">C</div>
+              <div class="grid-item">D</div><div class="grid-item">E</div><div class="grid-item">F</div>
+              <div class="grid-item">G</div><div class="grid-item">H</div><div class="grid-item">I</div>
+            </div>
+
+            <div class="demo-status" aria-live="polite">
+              Container: <code id="statusDisplay">display: block;</code>
+              <span class="status-sep">·</span>
+              <code>grid-template-columns: (none)</code>
+              <span class="status-sep">·</span>
+              <code>grid-template-rows: (none)</code>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {{
+  display: grid; /* still may look identical */
+  /* no templates yet */
+}}</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>
+              Grid becomes visually “grid-like” when you define tracks — not when you flip the display switch.
+              That’s why templates are the real start line.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: Template columns -->
+      <section class="demo-panel" data-panel="cols">
+        <h2>Template columns define the vertical tracks</h2>
+        <p class="demo-lead">
+          Columns are the “recipe” for how wide each track is. Same items — new structure.
+        </p>
+
+        <div class="demo-controls">
+          <div class="control-group">
+            <div class="control-label">grid-template-columns</div>
+            <div class="pill-group" role="group" aria-label="Column recipes">
+              <button class="pill-btn is-active" data-cols="160px 1fr 1fr">160px 1fr 1fr</button>
+              <button class="pill-btn" data-cols="1fr 2fr 1fr">1fr 2fr 1fr</button>
+              <button class="pill-btn" data-cols="120px 2fr 1fr">120px 2fr 1fr</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Column gap</div>
+            <input class="range" type="range" min="0" max="32" value="16" step="1" data-gap-axis="column" />
+            <div class="control-readout"><span data-gap-readout="column">16</span>px</div>
+          </div>
+        </div>
+
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <div class="grid-scene is-grid" data-mode="grid" data-track="cols">
+              <div class="grid-item">A</div><div class="grid-item">B</div><div class="grid-item">C</div>
+              <div class="grid-item">D</div><div class="grid-item">E</div><div class="grid-item">F</div>
+              <div class="grid-item">G</div><div class="grid-item">H</div><div class="grid-item">I</div>
+            </div>
+
+            <div class="demo-status" aria-live="polite">
+              <code>display: grid;</code>
+              <span class="status-sep">·</span>
+              <code id="statusCols">grid-template-columns: 160px 1fr 1fr;</code>
+              <span class="status-sep">·</span>
+              <code>grid-template-rows: (auto)</code>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {{
+  display: grid;
+  grid-template-columns: <span id="codeCols">160px 1fr 1fr</span>;
+  column-gap: <span id="codeColGap">16</span>px;
+}}</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>Columns define the track widths. Rows will auto-size until you explicitly template them.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: Template rows -->
+      <section class="demo-panel" data-panel="rows">
+        <h2>Template rows define the horizontal tracks</h2>
+        <p class="demo-lead">
+          Rows are the height recipe. Same grid, different vertical rhythm.
+        </p>
+
+        <div class="demo-controls">
+          <div class="control-group">
+            <div class="control-label">grid-template-rows</div>
+            <div class="pill-group" role="group" aria-label="Row recipes">
+              <button class="pill-btn is-active" data-rows="70px 120px 70px">70px 120px 70px</button>
+              <button class="pill-btn" data-rows="90px 90px 90px">90px 90px 90px</button>
+              <button class="pill-btn" data-rows="60px 140px 80px">60px 140px 80px</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Row gap</div>
+            <input class="range" type="range" min="0" max="32" value="16" step="1" data-gap-axis="row" />
+            <div class="control-readout"><span data-gap-readout="row">16</span>px</div>
+          </div>
+        </div>
+
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <div class="grid-scene is-grid" data-mode="grid" data-track="rows">
+              <div class="grid-item">A</div><div class="grid-item">B</div><div class="grid-item">C</div>
+              <div class="grid-item">D</div><div class="grid-item">E</div><div class="grid-item">F</div>
+              <div class="grid-item">G</div><div class="grid-item">H</div><div class="grid-item">I</div>
+            </div>
+
+            <div class="demo-status" aria-live="polite">
+              <code>display: grid;</code>
+              <span class="status-sep">·</span>
+              <code>grid-template-columns: 1fr 1fr 1fr;</code>
+              <span class="status-sep">·</span>
+              <code id="statusRows">grid-template-rows: 70px 120px 70px;</code>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {{
+  display: grid;
+  grid-template-rows: <span id="codeRows">70px 120px 70px</span>;
+  row-gap: <span id="codeRowGap">16</span>px;
+}}</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>Rows define the track heights. Columns can be templated separately — Grid is two-dimensional by design.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: Both together -->
+      <section class="demo-panel" data-panel="both">
+        <h2>Columns + rows = the full track map</h2>
+        <p class="demo-lead">
+          This is the moment Grid stops feeling mystical and starts feeling mechanical: you’re literally drafting the map.
+        </p>
+
+        <div class="demo-controls">
+          <div class="control-group">
+            <div class="control-label">Columns recipe</div>
+            <select class="select" id="bothCols">
+              <option value="1fr 1fr 1fr">1fr 1fr 1fr</option>
+              <option value="160px 1fr 1fr" selected>160px 1fr 1fr</option>
+              <option value="1fr 2fr 1fr">1fr 2fr 1fr</option>
+              <option value="120px 2fr 1fr">120px 2fr 1fr</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Rows recipe</div>
+            <select class="select" id="bothRows">
+              <option value="70px 120px 70px" selected>70px 120px 70px</option>
+              <option value="90px 90px 90px">90px 90px 90px</option>
+              <option value="60px 140px 80px">60px 140px 80px</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">Gap</div>
+            <input class="range" type="range" min="0" max="32" value="16" step="1" id="bothGap" />
+            <div class="control-readout"><span id="bothGapReadout">16</span>px</div>
+          </div>
+        </div>
+
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <div class="grid-scene is-grid" data-mode="grid" data-track="both" id="bothScene">
+              <div class="grid-item">A</div><div class="grid-item">B</div><div class="grid-item">C</div>
+              <div class="grid-item">D</div><div class="grid-item">E</div><div class="grid-item">F</div>
+              <div class="grid-item">G</div><div class="grid-item">H</div><div class="grid-item">I</div>
+            </div>
+
+            <div class="demo-status" aria-live="polite">
+              <code>display: grid;</code>
+              <span class="status-sep">·</span>
+              <code id="statusBothCols">grid-template-columns: 160px 1fr 1fr;</code>
+              <span class="status-sep">·</span>
+              <code id="statusBothRows">grid-template-rows: 70px 120px 70px;</code>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {{
+  display: grid;
+  grid-template-columns: <span id="codeBothCols">160px 1fr 1fr</span>;
+  grid-template-rows: <span id="codeBothRows">70px 120px 70px</span>;
+  gap: <span id="codeBothGap">16</span>px;
+}}</code></pre>
+
+            <h3>Teaching point</h3>
+            <p>Tracks are the blueprint. Auto-placement simply fills the blueprint in source order.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL: Keep learning -->
+      <section class="demo-panel" data-panel="keep">
+        <h2>p.s. › Keep Learning</h2>
+        <p class="demo-lead">
+          Tracks are the first real “power tool” in Grid. Drill the mental model until it’s automatic.
+        </p>
+
+        <div class="demo-layout demo-layout--stacked">
+          <h3>Try this in your own sandbox</h3>
+          <ul class="keep-list">
+            <li>Build a 3×3 grid and change only <code>grid-template-columns</code>. Predict which items will visually stretch.</li>
+            <li>Swap your row recipe to a tall middle track. Confirm that only the middle row grows.</li>
+            <li>Remove templates entirely and observe: Grid falls back to auto sizing (and looks “normal”).</li>
+            <li>In DevTools, enable grid overlay and label lines. Match the overlay to your template values.</li>
+          </ul>
+
+          <div class="keep-prompt-label">AI prompt you can steal</div>
+          <pre class="keep-prompt">Help me practice grid-template-columns and grid-template-rows.
+
+Give me:
+- Three tiny grids (3×3) with different column/row templates
+- For each, explain what the track list means (plain language)
+- A short "predict before you run" quiz question
+- One deliberate mistake example and how to debug it in DevTools</pre>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="demo-footer">
+    <div>Professor Solo • WebDevTnT</div>
+    <div>© 2025 Josh Solomon</div>
+  </footer>
+
+  <!-- Shared scripts -->
+  <script src="../scripts/ui.js"></script>
+
+  <!-- Chapter scripts -->
+  <script src="./scripts/grid-template-columns-and-rows.js"></script>
+</body>
+</html>

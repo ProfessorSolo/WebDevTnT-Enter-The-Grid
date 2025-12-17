@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>02 · Grid Template Columns & Rows · Track Blueprint</title>
+
+  <!-- Shared styles -->
+  <link rel="stylesheet" href="../styles/reset.css" />
+  <link rel="stylesheet" href="../styles/brand.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+
+  <!-- Chapter-specific -->
+  <link rel="stylesheet" href="./styles/grid-template-columns-and-rows.css" />
+
+  <script defer src="../scripts/ui.js"></script>
+  <script defer src="./scripts/grid-template-columns-and-rows.js"></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Lesson</a>
+        <a>Demos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+
+      <header class="demo-header">
+        <p class="demo-kicker">Chapter 01 · Flexbox Fluid Architecture</p>
+        <h1>Flex Containers · The Power of Flow</h1>
+        <p class="demo-tagline">
+          Same children, new rules of space. Flip one parent from block flow to flex
+          and watch the layout rewrite itself — without touching the HTML.
+        </p>
+      </header>
+
+      <!-- TABS -->
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="flip-switch">Flip the switch</button>
+        <button class="demo-tab" data-panel="template-columns">Template columns</button>
+        <button class="demo-tab" data-panel="template-rows">Template rows</button>
+        <button class="demo-tab" data-panel="combine-tracks">Combine tracks</button>
+        <button class="demo-tab" data-panel="keep-learning">p.s. › Keep Learning</button>
+      </div>
+
+      <!-- ============================================================
+           PANEL 01 — BLOCK FLOW
+      ============================================================ -->
+      <section class="demo-panel active" id="flip-switch">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Flip the switch</h2>
+            <p class="demo-subtitle">
+              Add <code>display: grid</code>… and the page shrugs. Grid needs track instructions to look like anything.
+            </p>
+
+            <div class="pill-row" role="group" aria-label="Display mode">
+              <button class="pill active" type="button" data-display="block">block</button>
+              <button class="pill" type="button" data-display="grid">grid</button>
+            </div>
+
+            <div class="grid-stage">
+              <div class="grid-scene" data-scene data-mode="flip" style="display:block;">
+                <div class="grid-card">1</div>
+                <div class="grid-card">2</div>
+                <div class="grid-card">3</div>
+                <div class="grid-card">4</div>
+                <div class="grid-card">5</div>
+                <div class="grid-card">6</div>
+                <div class="grid-card">7</div>
+                <div class="grid-card">8</div>
+                <div class="grid-card">9</div>
+              </div>
+            </div>
+
+            <p class="demo-hint">
+              We’re deliberately leaving <strong>templates blank</strong>. This reinforces the Lesson 01 mental model.
+            </p>
+          </div>
+
+          <div class="demo-code">
+            <h3>Only this changes</h3>
+            <pre><code>.grid-scene {
+  display: grid; /* may look identical */
+}</code></pre>
+
+            <h3>Footgun</h3>
+            <p>
+              Don’t expect “grid magic” from the keyword alone. Grid becomes visible when you define tracks
+              (or when content forces auto-sizing in obvious ways).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-panel" id="template-columns">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Template columns</h2>
+            <p class="demo-subtitle">
+              Columns define the vertical track structure. We’re staying with <strong>explicit sizes</strong> only
+              (no <code>fr</code>, no <code>repeat()</code> yet).
+            </p>
+
+            <div class="pill-row" role="group" aria-label="Column recipes">
+              <button class="pill active" type="button" data-cols="120px 120px 120px">3 even</button>
+              <button class="pill" type="button" data-cols="200px 120px 160px">lopsided</button>
+              <button class="pill" type="button" data-cols="80px 240px 80px">center lane</button>
+            </div>
+
+            <div class="slider-row">
+              <label class="slider">
+                <span>Middle column</span>
+                <input type="range" min="80" max="320" value="120" data-col-mid />
+                <output data-col-mid-out>120px</output>
+              </label>
+            </div>
+
+            <div class="grid-stage">
+              <div class="grid-scene" data-scene data-mode="cols" style="display:grid; grid-template-columns:120px 120px 120px;">
+                <div class="grid-card">1</div>
+                <div class="grid-card">2</div>
+                <div class="grid-card">3</div>
+                <div class="grid-card">4</div>
+                <div class="grid-card">5</div>
+                <div class="grid-card">6</div>
+                <div class="grid-card">7</div>
+                <div class="grid-card">8</div>
+                <div class="grid-card">9</div>
+              </div>
+            </div>
+
+            <p class="demo-hint">
+              One track change affects every item living in that column.
+            </p>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {
+  display: grid;
+  grid-template-columns: 120px 120px 120px;
+}</code></pre>
+
+            <h3>Footgun</h3>
+            <p>
+              Sum of columns &gt; container width = overflow or layout pressure elsewhere.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-panel" id="template-rows">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Template rows</h2>
+            <p class="demo-subtitle">
+              Rows define the horizontal track structure. Same idea — explicit sizes only.
+            </p>
+
+            <div class="pill-row" role="group" aria-label="Row recipes">
+              <button class="pill active" type="button" data-rows="80px 80px 80px">3 even</button>
+              <button class="pill" type="button" data-rows="60px 140px 60px">feature row</button>
+              <button class="pill" type="button" data-rows="120px 60px 120px">tall caps</button>
+            </div>
+
+            <div class="slider-row">
+              <label class="slider">
+                <span>Middle row</span>
+                <input type="range" min="50" max="180" value="80" data-row-mid />
+                <output data-row-mid-out>80px</output>
+              </label>
+            </div>
+
+            <div class="grid-stage">
+              <div class="grid-scene" data-scene data-mode="rows" style="display:grid; grid-template-columns:120px 120px 120px; grid-template-rows:80px 80px 80px;">
+                <div class="grid-card">1</div>
+                <div class="grid-card">2</div>
+                <div class="grid-card">3</div>
+                <div class="grid-card">4</div>
+                <div class="grid-card">5</div>
+                <div class="grid-card">6</div>
+                <div class="grid-card">7</div>
+                <div class="grid-card">8</div>
+                <div class="grid-card">9</div>
+              </div>
+            </div>
+
+            <p class="demo-hint">
+              Fixed row heights make the tracks visible — but can clip unknown content.
+            </p>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {
+  display: grid;
+  grid-template-rows: 80px 80px 80px;
+}</code></pre>
+
+            <h3>Footgun</h3>
+            <p>
+              Fixed rows + tall content = overflow. Use intentionally.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-panel" id="combine-tracks">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Combine tracks</h2>
+            <p class="demo-subtitle">
+              Columns + rows together is the full blueprint. You’re shaping the grid’s skeleton.
+            </p>
+
+            <div class="select-row">
+              <label class="select">
+                <span>Columns</span>
+                <select data-cols-select>
+                  <option value="120px 120px 120px">120 120 120</option>
+                  <option value="200px 120px 160px">200 120 160</option>
+                  <option value="80px 240px 80px">80 240 80</option>
+                </select>
+              </label>
+
+              <label class="select">
+                <span>Rows</span>
+                <select data-rows-select>
+                  <option value="80px 80px 80px">80 80 80</option>
+                  <option value="60px 140px 60px">60 140 60</option>
+                  <option value="120px 60px 120px">120 60 120</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid-stage">
+              <div class="grid-scene" data-scene data-mode="both" style="display:grid; grid-template-columns:120px 120px 120px; grid-template-rows:80px 80px 80px;">
+                <div class="grid-card">1</div>
+                <div class="grid-card">2</div>
+                <div class="grid-card">3</div>
+                <div class="grid-card">4</div>
+                <div class="grid-card">5</div>
+                <div class="grid-card">6</div>
+                <div class="grid-card">7</div>
+                <div class="grid-card">8</div>
+                <div class="grid-card">9</div>
+              </div>
+            </div>
+
+            <p class="demo-hint">
+              The items didn’t change. The <em>container</em> did. That’s Grid’s whole vibe.
+            </p>
+          </div>
+
+          <div class="demo-code">
+            <h3>Key CSS</h3>
+            <pre><code>.grid-scene {
+  display: grid;
+  grid-template-columns: 200px 120px 160px;
+  grid-template-rows: 60px 140px 60px;
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-panel" id="keep-learning">
+        <div class="demo-layout demo-layout--stacked">
+          <div class="demo-preview">
+            <h2>p.s. › Keep Learning</h2>
+            <p>
+              Tracks are the blueprint. If your layout feels random, you’re missing a template.
+            </p>
+
+            <hr />
+
+            <h3>Try this in your own sandbox</h3>
+            <ul class="keep-list">
+              <li>Build a 3×3 grid with <code>grid-template-columns</code> and <code>grid-template-rows</code> using only <code>px</code> sizes.</li>
+              <li>Change exactly one track value and predict which items are affected before you refresh.</li>
+              <li>Make a “feature lane”: one wide middle column, two skinny side columns.</li>
+              <li>Make a “feature row”: one tall middle row, two short caps.</li>
+            </ul>
+
+            <h3>AI prompt you can steal</h3>
+            <div class="keep-prompt-label">Paste this into your AI assistant:</div>
+            <pre class="keep-prompt">Help me practice grid-template-columns and grid-template-rows.
+
+Give me:
+- 5 column templates using only px
+- 5 row templates using only px
+- for each: a one-sentence “what layout this suggests”
+- 2 quick challenges where I predict which cells change when one track changes</pre>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2025 Josh Solomon</span>
+  </footer>
+
+</body>
+
+</html>
